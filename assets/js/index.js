@@ -6,7 +6,15 @@ var elemnt = document.querySelector(".dark");
 // addEvent on dark/light btn
 toggleBtn.addEventListener("click", function () {
   elemnt.classList.toggle("dark");
+var isDark = elemnt.classList.contains("dark");
+localStorage.setItem("dark", isDark); 
 });
+if (localStorage.getItem("dark") === "true") {
+  elemnt.classList.add("dark");
+}
+else{
+  elemnt.classList.remove("dark");
+}
 // TASK 2 ScrollSpy DONE
 var currentSection = "";
 // select sections
